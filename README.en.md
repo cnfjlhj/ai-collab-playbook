@@ -11,7 +11,7 @@ This is not a tool list or a prompt cookbook. The question I keep coming back to
 ## Start Here
 
 - **Full article**: [`docs/phd-ai-collab.md`](docs/phd-ai-collab.md)
-- **Quick overview**: the three figures below, then jump to the matching sections in the article.
+- **Quick overview**: click the collaboration diagram below to jump to the corresponding section of the article.
 - **Reusable workflows**: [`skills/full/README.en.md`](skills/full/README.en.md) and [`prompts/`](prompts)
 - **How I constrain agents**: [`AGENTS.md`](AGENTS.md) / [`CLAUDE.md`](CLAUDE.md)
 
@@ -43,7 +43,7 @@ This is not a tool list or a prompt cookbook. The question I keep coming back to
 
 ## Independent Skill Repos
 
-These skills have been spun out into standalone repositories. They aren't meant to be installed all at once — pick what fits your workflow:
+Each skill below has a separate repository. Some also have a copy in [`skills/full/`](skills/full/README.en.md). The copies can differ, so use the instructions, dependencies, and scripts from the same repository.
 
 | Skill | Purpose |
 |-------|---------|

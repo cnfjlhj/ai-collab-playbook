@@ -17,7 +17,7 @@
 ## 先读什么
 
 - **想看完整文章**：从 [`docs/phd-ai-collab.md`](docs/phd-ai-collab.md) 开始。
-- **想快速抓主线**：先看下面三张图，再回到文章对应章节。
+- **想快速抓主线**：先看下方的 AI 协作框架图，点击图片可跳到正文对应章节。
 - **想复用工作流**：看 [`skills/full/README.md`](skills/full/README.md) 和 [`prompts/`](prompts)。
 - **想看我怎么约束 Agent**：看 [`AGENTS.md`](AGENTS.md) / [`CLAUDE.md`](CLAUDE.md)。
 
@@ -49,7 +49,7 @@
 
 ## 独立维护的 Skills
 
-这些 Skills 已经拆出去单独维护。它们不是全部推荐一次性安装，而是我在不同阶段沉淀过、可以按需参考的工作流：
+下面的 Skills 各有独立仓库，按需选用。部分工具在本仓的 [`skills/full/`](skills/full/README.md) 也保留了一份，两个版本的说明或脚本可能不同。安装时，请使用同一仓库里的说明、依赖和脚本。
 
 | Skill | 用途 |
 |-------|------|
