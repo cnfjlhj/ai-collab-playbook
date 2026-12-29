@@ -6,75 +6,43 @@
   <a href="docs/phd-ai-collab.md"><strong>读主文章</strong></a> · <a href="skills/full/README.md">Skills 目录</a> · <a href="prompts">Prompts</a> · <a href="README.en.md">English</a>
 </p>
 
----
+# 我在读博时怎么用 AI
 
-我是一名人工智能方向的在读博士生。从 GPT-3.5 时代开始，我就比较重度地使用 AI。几年下来，AI 已经渗透到我工作的大部分环节——科研、写作、编程、日常学习，甚至和朋友聊天时的零碎想法。这份手册就是这些经历的沉淀。
+假设一篇论文里，两种方法都训练了 50 轮，第二种得分更高。你让 AI 总结这张表，它写了句“同等预算下，第二种方法表现更好”。
 
-它不是"装哪些工具"的清单，也不是"怎么写 Prompt"的速成教程。我更想回答的是：当 AI 已经能进入这些场景以后，人应该怎样继续主导问题、判断质量、沉淀经验，并避免把理解能力外包出去。
+我会先把“同等预算”圈出来。一轮里各生成了多少个候选？有没有哪个方法会在中途多采一批？光看轮数，这两件事都看不出来。你可以在[我们自己的实验](https://cnfjlhj.github.io/PAST/#results)里切换预算，看看同一批结果换个比法会怎样。
 
-**把 AI 当同事，不当工具；但人仍然是主变量。** AI 可以帮你探索、生成、执行，但问题表述、验收标准、必要取舍和最终判断不能交出去。否则效率越高，越可能只是更快地制造一种"我好像在推进"的幻觉。
+从 GPT-3.5 那会儿开始，我就在试着把越来越多的工作交给 AI。现在找文献、读代码、改稿子，它都帮得上忙。可要是连上面那句话哪里值得怀疑都没看出来，读完一份很漂亮的总结，我也很难说自己读懂了论文。
 
-## 先读什么
+[手册正文](docs/phd-ai-collab.md)记了不少这样的取舍，也写了我平时怎么用划词工具、聊天窗口和本地 Agent。下面放的是可以拿去试的部分。
 
-- **想看完整文章**：从 [`docs/phd-ai-collab.md`](docs/phd-ai-collab.md) 开始。
-- **想快速抓主线**：先看下方的 AI 协作框架图，点击图片可跳到正文对应章节。
-- **想复用工作流**：看 [`skills/full/README.md`](skills/full/README.md) 和 [`prompts/`](prompts)。
-- **想看我怎么约束 Agent**：看 [`AGENTS.md`](AGENTS.md) / [`CLAUDE.md`](CLAUDE.md)。
+## 下次读论文，挑一段试试
 
-## 这份手册在讲什么
+> 请把这一段最关键的英文原句贴出来，紧接着用中文解释。找出支持它的那张表，告诉我该看哪一行、哪个脚注。最后挑一句，如果删掉一个条件就会变成夸大结论的话。材料里没有的内容就留空。
 
-**人是主变量。** AI 可以放大能力，但不能替代问题意识和判断力。你仍然需要知道自己要什么、什么算好、什么该放弃。
+想逐句过稿，可以用[论文精读](prompts/论文精读.md)。碰到陌生概念，先翻[概念解释器](prompts/概念解释器.md)。如果你也有过“看完解释觉得都懂了，合上就讲不出来”的时候，可以直接读[对抗虚假生产力](docs/phd-ai-collab.md#四对抗虚假生产力)。
 
-**当同事协作。** 让 AI 进入真实工作流，而不是停留在一次性问答窗口。划词、IM、远程 Agent——入口越贴近任务，越容易形成高频使用。
+[![我怎么安排人和 Agent 的分工](docs/figs/phd-ai-agent-framework.png)](docs/phd-ai-collab.md#code-agent-framework)
 
-**低摩擦入口。** 把划词工具栏、IM 消息、远程 Agent 和知识库接到你日常的材料流里。不是每件事都值得拉起本地 Agent 走完整工作流，轻量任务就该轻量入口。
+## 按手头的事找工具
 
-**上下文优先。** 先准备好目标、材料、偏好和验收标准，再让模型执行。没有上下文的 AI 输出，和掷骰子差别不大。
+| 我想做什么 | 可以从这里开始 |
+| --- | --- |
+| 从一堆论文里挑出值得花时间的几篇 | [research-intel](https://github.com/cnfjlhj/research-intel) 按研究方向筛选，保留能回到 PDF 查证的精读笔记 |
+| 交稿前找漏洞 | [paper-review-pipeline](https://github.com/cnfjlhj/paper-review-pipeline) 对照结论和证据自审。[paperreview](https://github.com/cnfjlhj/paperreview) 会把 PDF 送到第三方，适用于允许外传的稿件 |
+| 把刚才口述的想法整理清楚 | [prompt-polisher](https://github.com/cnfjlhj/prompt-polisher) 整理任务要求，[writing-anti-ai](https://github.com/cnfjlhj/writing-anti-ai) 用中英文改稿例子帮你删掉套话 |
+| 回到昨天做到一半的工作 | [session-recovery-codex](https://github.com/cnfjlhj/session-recovery-codex) 找回上下文，[collaborating-with-codex](https://github.com/cnfjlhj/collaborating-with-codex) 请另一个会话独立检查 |
+| 收工前看看哪次判断值得记下来 | [agent-daily-review](https://github.com/cnfjlhj/agent-daily-review) 回看一天的会话，[completion-learn](https://github.com/cnfjlhj/completion-learn) 复盘一件做完的事 |
+| 整理幕布笔记或重复的技能 | [幕布 CLI](https://github.com/cnfjlhj/cli-anything-mubu) 预览批量移动，[skills-governance](https://github.com/cnfjlhj/skills-governance) 查找同名 skill |
+| 把文章发到小红书 | [xhs-note-creator](https://github.com/cnfjlhj/xhs-note-creator) 做图文卡片，[xhs-longform-private-publisher](https://github.com/cnfjlhj/xhs-longform-private-publisher) 排长文并按顺序插图，默认仅自己可见 |
 
-**经验沉淀。** 把有效流程固化为 Skill 或 Workflow，越用越好，越用越快——但也要定期做减法，不然 skill 膨胀本身就是一种噪音。
+[仓内 Skills](skills/full/README.md) 和独立仓库可能处在不同版本。选好一份，按同一版本的说明装依赖、跑脚本。这里也保留了我的 [AGENTS.md](AGENTS.md)、[CLAUDE.md](CLAUDE.md)、[提示词](prompts/)和[配图](docs/figs/)。涉及机器路径、权限和工具的规则，按你自己的环境调整。
 
-**反效率幻觉。** 警惕把理解、审美、取舍和学习过程一起外包给 AI。效率很高但不理解自己在做什么，比低效更危险。
+## 读完以后
 
-[![AI 协作框架图](docs/figs/phd-ai-agent-framework.png)](docs/phd-ai-collab.md#code-agent-framework)
+我尤其想听听你在哪件事上收回过交给 AI 的判断。欢迎来 [Discussions](https://github.com/cnfjlhj/ai-collab-playbook/discussions/1) 聊聊。发现错误可以[提 Issue](https://github.com/cnfjlhj/ai-collab-playbook/issues/new/choose)。
 
-## 仓库内容
-
-| 类别 | 入口 | 说明 |
-|------|------|------|
-| 主文章 | [`docs/phd-ai-collab.md`](docs/phd-ai-collab.md) | 完整方法论，2026-11-21 版 |
-| 协作守则 | [`AGENTS.md`](AGENTS.md) / [`CLAUDE.md`](CLAUDE.md) | 我平时真在用的 AI 协作规则 |
-| Prompts | [`prompts/`](prompts) | 提示词优化器、概念解释器、论文精读等模板 |
-| 完整 Skills | [`skills/full/README.md`](skills/full/README.md) | 仓内所有 Skill 总目录 |
-| 配图 | [`docs/figs/`](docs/figs) | 总览图、学习指南、框架图、路线图 |
-
-## 独立维护的 Skills
-
-下面的 Skills 各有独立仓库，按需选用。部分工具在本仓的 [`skills/full/`](skills/full/README.md) 也保留了一份，两个版本的说明或脚本可能不同。安装时，请使用同一仓库里的说明、依赖和脚本。
-
-| Skill | 用途 |
-|-------|------|
-| [paper-review-pipeline](https://github.com/cnfjlhj/paper-review-pipeline) | 论文审稿流水线 |
-| [paperreview](https://github.com/cnfjlhj/paperreview) | 论文评审 |
-| [skills-governance](https://github.com/cnfjlhj/skills-governance) | Skills 治理 |
-| [session-recovery-codex](https://github.com/cnfjlhj/session-recovery-codex) | 会话恢复 |
-| [collaborating-with-codex](https://github.com/cnfjlhj/collaborating-with-codex) | Codex 协作 |
-| [completion-learn](https://github.com/cnfjlhj/completion-learn) | 任务完成后的三轴复盘：self → collaboration → tool |
-| [xhs-note-creator](https://github.com/cnfjlhj/xhs-note-creator) | 小红书笔记创作 |
-| [prompt-polisher](https://github.com/cnfjlhj/prompt-polisher) | 提示词润色 |
-| [writing-anti-ai](https://github.com/cnfjlhj/writing-anti-ai) | 去 AI 味写作 |
-| [xhs-longform-private-publisher](https://github.com/cnfjlhj/xhs-longform-private-publisher) | 小红书长文发布 |
-
-## 反馈
-
-- 随手留言 / 读后反馈：[Discussions](https://github.com/cnfjlhj/ai-collab-playbook/discussions/1)
-- 勘误 / 结构建议：[提 Issue](https://github.com/cnfjlhj/ai-collab-playbook/issues/new/choose)
-- 小红书转发版：[链接](https://www.xiaohongshu.com/discovery/item/69ab040f000000001a02d99e)
-
-## 友链
-
-- [linux.do](https://linux.do/)
-
----
+[小红书转发版](https://www.xiaohongshu.com/discovery/item/69ab040f000000001a02d99e) · [随笔《Human Finds a Way》](https://github.com/cnfjlhj/human-finds-a-way) · [友链 linux.do](https://linux.do/)
 
 <details>
 <summary>Star History</summary>
